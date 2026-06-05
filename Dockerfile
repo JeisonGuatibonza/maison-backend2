@@ -8,5 +8,6 @@ RUN mvn clean package -DskipTests
 
 # Etapa 2: Ejecutar el archivo generado
 FROM eclipse-temurin:17-jdk-alpine
-COPY --from=build /target/maison-0.0.1-SNAPSHOT.jar app.jar
+# Cambiamos el nombre aquí para que coincida con el que generó Maven
+COPY --from=build /target/maison-1.0-SNAPSHOT.jar app.jar
 ENTRYPOINT ["java","-jar","/app.jar"]
